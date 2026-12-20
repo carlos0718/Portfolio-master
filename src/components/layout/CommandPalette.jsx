@@ -9,6 +9,7 @@ import {
   Download,
   FolderGit2,
   Globe,
+  Handshake,
   Home,
   Layers,
   Search,
@@ -89,6 +90,14 @@ export function CommandPalette({ isOpen, onClose, onOpenAvailability }) {
         keywords: 'experience experiencia trabajo globons istea marfrig career',
         icon: Briefcase,
         action: () => jumpToAnchor('experience')
+      },
+      {
+        id: 'services',
+        group: t.commandPalette.groups.navigation,
+        label: t.commandPalette.items.goServices,
+        keywords: 'services servicios mentoria-dev mentoria cursos freelance desarrollo web ia ai',
+        icon: Handshake,
+        action: () => jumpToAnchor('services')
       },
       {
         id: 'pillars',

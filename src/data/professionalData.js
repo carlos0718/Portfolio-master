@@ -513,16 +513,16 @@ export const professionalData = {
       demoUrl: ''
     },
     {
-      id: 'elearning-supabase-saas',
+      id: 'multi-store-supabase-saas',
       projectType: 'personal',
-      category: 'EdTech & Multi-Tenant · Supabase',
+      category: 'Multi-Tenant SaaS · Supabase',
       name: {
-        es: 'Plataforma E-Learning & SaaS Multi-Tienda (Supabase RLS)',
-        en: 'E-Learning Platform & Multi-Store SaaS (Supabase RLS)'
+        es: 'SaaS Multi-Tienda (Supabase RLS)',
+        en: 'Multi-Store SaaS (Supabase RLS)'
       },
       description: {
-        es: 'Arquitecturas full-stack con Next.js y Supabase PostgreSQL: plataforma e-learning propia + MVP multi-tienda con aislamiento estricto por Row-Level Security (RLS), paginación por URL y exportación CSV segura.',
-        en: 'Full-stack architectures with Next.js & Supabase PostgreSQL: custom e-learning platform plus a multi-store orders MVP featuring strict Row-Level Security (RLS) tenant isolation, URL pagination, and safe CSV export.'
+        es: 'MVP full-stack de gestión de pedidos multi-tienda con Next.js y Supabase PostgreSQL: aislamiento estricto por Row-Level Security (RLS), paginación por URL y exportación CSV segura.',
+        en: 'Full-stack multi-store orders MVP built with Next.js & Supabase PostgreSQL, featuring strict Row-Level Security (RLS) tenant isolation, URL pagination, and safe CSV export.'
       },
       technologies: ['Next.js', 'TypeScript', 'Supabase SSR', 'PostgreSQL RLS', 'Tailwind CSS', 'Vitest'],
       impact: {
@@ -595,6 +595,89 @@ export const professionalData = {
       period: '2022 – 2024',
       repoUrl: '',
       demoUrl: ''
+    }
+  ],
+
+  // Single source of truth for the Home "Servicios" section and CharlyBot.
+  // `url` renders an external CTA; `whatsappMessage` renders a prefilled WhatsApp CTA.
+  services: [
+    {
+      id: 'mentoria-dev',
+      featured: true,
+      name: { es: 'MentorIA Dev', en: 'MentorIA Dev' },
+      description: {
+        es: 'Mi plataforma e-learning para aprender programación web desde cero: lecciones cortas con ejercicios interactivos, quizzes por módulo y un mentor humano que acompaña de verdad.',
+        en: 'My e-learning platform for learning web development from scratch: bite-sized lessons with interactive exercises, per-module quizzes, and real guidance from a human mentor. Courses are taught in Spanish.'
+      },
+      highlights: {
+        es: [
+          'Práctica directa en el navegador, sin instalar nada',
+          'Curso de Git & GitHub gratis, con certificado',
+          'Code review de tu proyecto final',
+          'Sesiones 1:1 con mentor'
+        ],
+        en: [
+          'Hands-on practice in the browser, nothing to install',
+          'Free Git & GitHub course with certificate',
+          'Code review of your final project',
+          '1:1 sessions with a mentor'
+        ]
+      },
+      chips: ['Git & GitHub', 'HTML5', 'CSS3', 'JavaScript'],
+      url: 'https://mentoria-dev.tech',
+      image: '/projects/mentoria-dev.png'
+    },
+    {
+      id: 'full-stack-development',
+      featured: false,
+      name: { es: 'Desarrollo web full stack', en: 'Full stack web development' },
+      description: {
+        es: 'Construyo aplicaciones web y productos SaaS a medida, desde la base de datos hasta la interfaz y el deploy.',
+        en: 'I build custom web applications and SaaS products, from the database to the interface and deployment.'
+      },
+      highlights: {
+        es: [
+          'Aplicaciones, paneles internos y MVPs',
+          'APIs, autenticación y permisos por usuario',
+          'Interfaces accesibles y responsive'
+        ],
+        en: [
+          'Web apps, internal dashboards, and MVPs',
+          'APIs, authentication, and per-user permissions',
+          'Accessible, responsive interfaces'
+        ]
+      },
+      chips: ['React', 'Next.js', '.NET', 'Node.js', 'Supabase', 'PostgreSQL'],
+      whatsappMessage: {
+        es: 'Hola Carlos, vi tu portfolio y quiero consultarte por un proyecto de desarrollo web.',
+        en: 'Hi Carlos, I saw your portfolio and would like to talk about a web development project.'
+      }
+    },
+    {
+      id: 'ai-integration',
+      featured: false,
+      name: { es: 'Integración de IA', en: 'AI integration' },
+      description: {
+        es: 'Sumo inteligencia artificial a productos nuevos o existentes, con límites claros sobre lo que el asistente puede responder y hacer.',
+        en: 'I add artificial intelligence to new or existing products, with clear limits on what the assistant can say and do.'
+      },
+      highlights: {
+        es: [
+          'Asistentes y chatbots con la información de tu negocio',
+          'Integración de modelos como Gemini y Claude',
+          'Protección contra prompt injection'
+        ],
+        en: [
+          'Assistants and chatbots grounded in your business',
+          'Integration of models such as Gemini and Claude',
+          'Prompt-injection protection'
+        ]
+      },
+      chips: ['Gemini API', 'Claude API', 'Chatbots', 'Guardrails'],
+      whatsappMessage: {
+        es: 'Hola Carlos, vi tu portfolio y quiero consultarte por una integración de IA.',
+        en: 'Hi Carlos, I saw your portfolio and would like to talk about an AI integration.'
+      }
     }
   ],
 

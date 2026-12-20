@@ -7,7 +7,7 @@ import { getScopeRefusalMessage } from './securityGuard.js';
  * Deterministic bilingual fallback engine.
  * Activates automatically if Gemini returns 402 (credits depleted), 429 (quota),
  * or if GEMINI_API_KEY is not configured — ensuring recruiters NEVER hit a broken chat.
- * Strictly enforces the same scope policy (work experience & past/current academic background).
+ * Strictly enforces the same scope policy (work experience, past/current academic background & services).
  */
 export function buildFallbackResponse(cleanMessage, lang = 'es', liveContext = {}) {
   const q = cleanMessage.toLowerCase();
@@ -17,6 +17,30 @@ export function buildFallbackResponse(cleanMessage, lang = 'es', liveContext = {
     liveContext.salaryARS ||
     Math.round(professionalData.salaryExpectations.argentina.amount * exchangeRate);
   const repoCount = liveContext.githubData?.count || 20;
+
+  // 0. Services — must run before the academic branch, which also matches "curso/cursos"
+  if (/\b(servicios?|services?|freelance|mentor[ií]a[\s-]?dev)\b/i.test(q) && !/\bweb\s+services?\b/i.test(q)) {
+    const list = professionalData.services
+      .map((s) => {
+        const nextStep = s.url ? `\n  ${s.url}` : '';
+        return `• **${s.name[lang]}:** ${s.description[lang]}${nextStep}`;
+      })
+      .join('\n');
+
+    if (isEs) {
+      return `**Servicios que ofrece Carlos Jesús:**
+
+${list}
+
+Para consultar por un proyecto, escribile por **WhatsApp:** ${professionalData.personal.whatsappUrl}`;
+    }
+
+    return `**Services offered by Carlos Jesús:**
+
+${list}
+
+To discuss a project, message him on **WhatsApp:** ${professionalData.personal.whatsappUrl}`;
+  }
 
   // 1. Academic background (past & current) + Certificates
   if (
