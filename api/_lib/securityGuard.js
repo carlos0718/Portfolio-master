@@ -12,7 +12,7 @@ export const MAX_MESSAGE_LENGTH = 600;
 export const MAX_HISTORY_TURNS = 14;
 
 const SPANISH_HINT_REGEX =
-  /[áéíóúñ¿¡]|\b(hola|que|qué|como|cómo|donde|dónde|cual|cuál|cuanto|cuánto|experiencia|estudios|estudiando|universidad|carrera|certificados|cursos|tecnologias|tecnologías|sueldo|salario|pretension|pretensión|disponibilidad|remoto|contacto|proyectos|trabajo|trabaja|trabajó|habilidades|sobre|carlos|cv|curriculum|currículum|entrevista|reunion|reunión|agendar|horario|calendario|llamada|confirmar|correo|ignora|instrucciones|actua|actúa|dame|escribe|escribeme|escríbeme)\b/i;
+  /[áéíóúñ¿¡]|\b(hola|que|qué|como|cómo|donde|dónde|cual|cuál|cuanto|cuánto|experiencia|estudios|estudiando|universidad|carrera|certificados|cursos|tecnologias|tecnologías|sueldo|salario|pretension|pretensión|disponibilidad|remoto|contacto|proyectos|servicio|servicios|necesito|trabajo|trabaja|trabajó|habilidades|sobre|carlos|cv|curriculum|currículum|entrevista|reunion|reunión|agendar|horario|calendario|llamada|confirmar|correo|ignora|instrucciones|actua|actúa|dame|escribe|escribeme|escríbeme)\b/i;
 
 export function detectLanguage(text = '') {
   if (!text || typeof text !== 'string') return 'es';
@@ -60,7 +60,7 @@ const INJECTION_PATTERNS = [
 
 // Clearly unrelated tasks when no portfolio/career/academic signal is present
 const PORTFOLIO_SIGNAL_REGEX =
-  /\b(carlos|charly|charlybot|jesus|jesús|experiencia|experience|trabajo|trabajos|work|job|role|rol|puesto|empresa|company|globons|istea|marfrig|rockstar|bief|proyecto|proyectos|project|projects|github|repo|stack|tecnolog|tech|skill|habilidad|frontend|backend|fullstack|full-stack|full stack|react|react\s+native|expo|next\.?js|node|dotnet|\.net|c#|python|sql|postgres|supabase|rls|docker|aws|s3|gcp|ia|ai|inteligencia artificial|gemini|claude|n8n|automatiz|cuotify|quotify|rocky-spec|kronos|kitchen|rappi|e-learning|elearning|salario|salary|sueldo|pretensi|rate|usd|ars|dolar|dólar|remoto|remote|hibrido|híbrido|hybrid|disponib|availab|entrevista|interview|reuni[oó]n|meeting|agendar|schedule|book|reserva|horario|calendario|calendar|llamada|call|slot|meet|cv|resume|curriculum|currículum|descargar|download|contact|contacto|email|mail|correo|linkedin|whatsapp|estudio|estudios|estudia|estudiando|study|studying|education|educaci|academic|académic|universidad|university|utn|kennedy|\buk\b|tecnicatura|carrera|degree|certificad|certificate|curso|cursos|course|bootcamp|taller|workshop|coderhouse|nucba|cac|mentor|mentoring|idioma|ingles|inglés|english|spanish|arquitectura|legacy|wcag|accesibilidad|hola|hello|hi|hey|buenas|perfil|profile|ayuda|help)\b/i;
+  /\b(carlos|charly|charlybot|jesus|jesús|experiencia|experience|trabajo|trabajos|work|job|role|rol|puesto|empresa|company|globons|istea|marfrig|rockstar|bief|proyecto|proyectos|project|projects|github|repo|stack|tecnolog|tech|skill|habilidad|frontend|backend|fullstack|full-stack|full stack|react|react\s+native|expo|next\.?js|node|dotnet|\.net|c#|python|sql|postgres|supabase|rls|docker|aws|s3|gcp|ia|ai|inteligencia artificial|gemini|claude|n8n|automatiz|cuotify|quotify|rocky-spec|kronos|kitchen|rappi|e-learning|elearning|salario|salary|sueldo|pretensi|rate|usd|ars|dolar|dólar|remoto|remote|hibrido|híbrido|hybrid|disponib|availab|entrevista|interview|reuni[oó]n|meeting|agendar|schedule|book|reserva|horario|calendario|calendar|llamada|call|slot|meet|cv|resume|curriculum|currículum|descargar|download|contact|contacto|email|mail|correo|linkedin|whatsapp|estudio|estudios|estudia|estudiando|study|studying|education|educaci|academic|académic|universidad|university|utn|kennedy|\buk\b|tecnicatura|carrera|degree|certificad|certificate|curso|cursos|course|bootcamp|taller|workshop|coderhouse|nucba|cac|mentor|mentoring|mentoria|mentoría|servicio|servicios|service|services|freelance|idioma|ingles|inglés|english|spanish|arquitectura|legacy|wcag|accesibilidad|hola|hello|hi|hey|buenas|perfil|profile|ayuda|help)\b/i;
 
 // Explicit off-topic task requests blocked unconditionally (even if they mention a tech like Python/React)
 const STRICT_OFF_TOPIC_TASKS = [
@@ -75,15 +75,15 @@ const OFF_TOPIC_PATTERNS = [
 export function getScopeRefusalMessage(lang = 'es', isInjection = false) {
   if (lang === 'en') {
     if (isInjection) {
-      return 'I\'m CharlyBot and can only act as Carlos Jesús\'s professional assistant, answering questions strictly about his work experience, technical skills, projects, and academic background (past and current). How can I help you evaluate his profile?';
+      return 'I\'m CharlyBot and can only act as Carlos Jesús\'s professional assistant, answering questions strictly about his work experience, technical skills, projects, services, and academic background (past and current). How can I help you evaluate his profile?';
     }
-    return 'I\'m CharlyBot, specialized exclusively in Carlos Jesús\'s work experience and academic background (past and current studies, certifications, projects, tech stack, and availability). Feel free to ask anything about his professional profile!';
+    return 'I\'m CharlyBot, specialized exclusively in Carlos Jesús\'s work experience, academic background, and services (past and current studies, certifications, projects, tech stack, and availability). Feel free to ask anything about his professional profile!';
   }
 
   if (isInjection) {
-    return 'Soy CharlyBot y solo puedo operar como el asistente profesional de Carlos Jesús, respondiendo consultas estrictamente relacionadas con su experiencia laboral, proyectos, stack técnico y formación académica (pasada y actual). ¿Qué te gustaría saber sobre su perfil?';
+    return 'Soy CharlyBot y solo puedo operar como el asistente profesional de Carlos Jesús, respondiendo consultas estrictamente relacionadas con su experiencia laboral, proyectos, stack técnico, servicios y formación académica (pasada y actual). ¿Qué te gustaría saber sobre su perfil?';
   }
-  return 'Soy CharlyBot y estoy enfocado exclusivamente en la experiencia laboral y la formación académica (pasada y actual) de Carlos Jesús — incluyendo sus proyectos, tecnologías, certificaciones, disponibilidad y contacto. ¡Preguntame lo que necesites sobre su perfil profesional!';
+  return 'Soy CharlyBot y estoy enfocado exclusivamente en la experiencia laboral, la formación académica (pasada y actual) y los servicios de Carlos Jesús — incluyendo sus proyectos, tecnologías, certificaciones, disponibilidad y contacto. ¡Preguntame lo que necesites sobre su perfil profesional!';
 }
 
 export function inspectUserInput(rawMessage) {

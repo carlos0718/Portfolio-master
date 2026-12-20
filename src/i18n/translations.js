@@ -3,6 +3,7 @@ export const translations = {
     nav: {
       home: 'Inicio',
       experience: 'Experiencia',
+      services: 'Servicios',
       pillars: 'Arquitectura',
       projects: 'Proyectos',
       certificates: 'Certificados',
@@ -61,6 +62,17 @@ export const translations = {
         work: 'Experiencia Laboral',
         sideProjects: 'Side Projects'
       }
+    },
+    services: {
+      badge: 'SERVICIOS',
+      title: 'En qué te puedo ayudar',
+      subtitle:
+        'Aprendé a programar en mi plataforma o contame qué necesitás construir.',
+      featuredBadge: 'Plataforma propia · En producción',
+      visitCta: 'Empezar gratis',
+      whatsappCta: 'Consultar por WhatsApp',
+      opensInNewTab: 'se abre en una pestaña nueva',
+      imageAlt: 'Vista previa de {name}'
     },
     stack: {
       badge: 'STACK TECNOLÓGICO & IA',
@@ -140,13 +152,13 @@ export const translations = {
       modeFallback: 'Consulta Directa',
       modeGuarded: 'Alcance Protegido',
       welcome:
-        '¡Hola! Soy **CharlyBot**, el asistente de **Carlos Jesús**. Puedo responder consultas sobre su **experiencia laboral**, **stack técnico**, **proyectos**, **expectativas salariales** y su **formación académica pasada y actual** (UTN-FRGP y Tecnicatura en Sistemas orientado a Desarrollo Web en la UK). ¿En qué te ayudo?',
+        '¡Hola! Soy **CharlyBot**, el asistente de **Carlos Jesús**. Puedo responder consultas sobre su **experiencia laboral**, **stack técnico**, **proyectos**, **servicios**, **expectativas salariales** y su **formación académica pasada y actual** (UTN-FRGP y Tecnicatura en Sistemas orientado a Desarrollo Web en la UK). ¿En qué te ayudo?',
       placeholder: 'Preguntá sobre experiencia, estudios o stack...',
       send: 'Enviar',
       clear: 'Limpiar chat',
       close: 'Cerrar',
       openLabel: 'Abrir CharlyBot',
-      scopeNotice: 'Protegido contra prompt injection · Solo perfil laboral y académico',
+      scopeNotice: 'Protegido contra prompt injection · Solo perfil profesional, académico y servicios',
       quickPrompts: [
         '¿Qué horarios libres tiene esta semana?',
         '¿Qué experiencia laboral tiene?',
@@ -166,6 +178,7 @@ export const translations = {
       items: {
         goHome: 'Ir a Inicio',
         goExperience: 'Ir a Experiencia Laboral',
+        goServices: 'Ir a Servicios',
         goPillars: 'Ir a Pilares de Arquitectura',
         goProjects: 'Abrir Proyectos (GitHub)',
         goCertificates: 'Abrir Vault de Certificados',
@@ -258,6 +271,7 @@ export const translations = {
     nav: {
       home: 'Home',
       experience: 'Experience',
+      services: 'Services',
       pillars: 'Architecture',
       projects: 'Projects',
       certificates: 'Certificates',
@@ -316,6 +330,17 @@ export const translations = {
         work: 'Work Experience',
         sideProjects: 'Side Projects'
       }
+    },
+    services: {
+      badge: 'SERVICES',
+      title: 'How I can help you',
+      subtitle:
+        'Learn to code on my platform, or tell me what you need to build.',
+      featuredBadge: 'My own platform · Live',
+      visitCta: 'Start for free',
+      whatsappCta: 'Ask on WhatsApp',
+      opensInNewTab: 'opens in a new tab',
+      imageAlt: '{name} preview'
     },
     stack: {
       badge: 'TECH STACK & AI WORKFLOW',
@@ -395,13 +420,13 @@ export const translations = {
       modeFallback: 'Direct Knowledge',
       modeGuarded: 'Guarded Scope',
       welcome:
-        'Hi! I\'m **CharlyBot**, **Carlos Jesús\'s** AI assistant. I can answer questions about his **work experience**, **tech stack**, **projects**, **salary expectations**, and **past & current academic background** (UTN-FRGP graduate & currently studying Systems – Web Development at UK). How can I help?',
+        'Hi! I\'m **CharlyBot**, **Carlos Jesús\'s** AI assistant. I can answer questions about his **work experience**, **tech stack**, **projects**, **services**, **salary expectations**, and **past & current academic background** (UTN-FRGP graduate & currently studying Systems – Web Development at UK). How can I help?',
       placeholder: 'Ask about experience, studies, or stack...',
       send: 'Send',
       clear: 'Clear chat',
       close: 'Close',
       openLabel: 'Open CharlyBot',
-      scopeNotice: 'Prompt-injection guarded · Work & academic scope only',
+      scopeNotice: 'Prompt-injection guarded · Work, academic & services scope only',
       quickPrompts: [
         'What open slots does he have this week?',
         'Summarize his work experience',
@@ -421,6 +446,7 @@ export const translations = {
       items: {
         goHome: 'Go to Home',
         goExperience: 'Jump to Work Experience',
+        goServices: 'Jump to Services',
         goPillars: 'Jump to Engineering Pillars',
         goProjects: 'Open Projects (GitHub)',
         goCertificates: 'Open Certificates Vault',

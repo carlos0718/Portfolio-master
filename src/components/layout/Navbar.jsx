@@ -64,6 +64,7 @@ export function Navbar({ onOpenCommandPalette, onOpenAvailability }) {
   const navItems = [
     { label: t.nav.home, to: '/', type: 'route' },
     { label: t.nav.experience, hash: 'experience', type: 'anchor' },
+    { label: t.nav.services, hash: 'services', type: 'anchor' },
     { label: t.nav.projects, to: '/projects', type: 'route' },
     { label: t.nav.certificates, to: '/certificates', type: 'route' }
   ];
